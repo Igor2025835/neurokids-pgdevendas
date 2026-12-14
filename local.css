@@ -352,3 +352,28 @@ header.header{height:60px!important;min-height:60px!important;padding:5px 16px!i
 .header__heading-link img.brand-logo{width:70px!important;max-height:52px!important}
 #MainContent>.product{padding-top:8px!important}
 @media(min-width:900px){#MainContent>.product{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:42px!important;max-width:1200px!important;padding:36px 24px 80px!important}.product__info-container{padding-top:0!important}}
+
+/* Compact guarantee and FAQ block, placed immediately after product/payment. */
+.local-guarantee-panel{max-width:960px!important;margin:16px auto 0!important;padding:0 14px!important}
+.local-guarantee-panel .rich-text{max-width:100%!important;padding:16px!important;border:1px solid #8bb9e8!important;border-radius:12px!important;background:#f2f7fc!important;text-align:left!important}
+.local-guarantee-panel .rich-text__wrapper{max-width:100%!important;padding:0!important}
+.local-guarantee-panel .rich-text__blocks{max-width:100%!important}
+.local-guarantee-panel .guarantee-card{display:flex;align-items:flex-start;gap:12px;text-align:left}
+.local-guarantee-panel .guarantee-card__icon{display:block;flex:0 0 34px;width:34px;height:38px;color:#5797d9}
+.local-guarantee-panel .guarantee-card__icon svg{display:block;width:100%;height:100%}
+.local-guarantee-panel .guarantee-card__copy{min-width:0}
+.local-guarantee-panel .guarantee-card h2{margin:0 0 6px!important;color:#183a58;font-size:16px!important;line-height:1.25;font-weight:700}
+.local-guarantee-panel .guarantee-card p{margin:0;color:#526779;font-size:13px;line-height:1.5}
+.faq-section{max-width:960px!important;margin:0 auto!important;padding:16px 14px 48px!important;background:#fff!important;color:#183a58}
+.faq-inner{max-width:100%!important;margin:0 auto}
+.faq-heading{text-align:left!important;margin:0 0 8px!important;max-width:none!important}
+.faq-heading h2{margin:0!important;color:#183a58;font-size:17px!important;line-height:1.35;font-weight:700}
+.faq-list{display:block!important}
+.faq-item,.faq-item[open]{border:0!important;border-bottom:1px solid #e2e8ee!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.faq-item summary{gap:12px;padding:13px 2px!important;font-size:14px!important;line-height:1.35!important;font-weight:650!important;color:#183a58!important}
+.faq-toggle{position:relative;flex:0 0 20px!important;width:20px!important;height:20px!important;background:transparent!important;border-radius:0!important}
+.faq-toggle::before,.faq-toggle::after{left:5px!important;top:9px!important;width:11px!important;height:1.5px!important;background:#5797d9!important}
+.faq-toggle::after{transform:rotate(90deg)}
+.faq-item[open] .faq-toggle::after{transform:rotate(0)}
+.faq-answer{padding:0 24px 14px 2px!important;max-width:none!important}
+.faq-answer p{margin:0!important;color:#526779!important;font-size:13px!important;line-height:1.55!important}

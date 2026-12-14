@@ -21,7 +21,7 @@ const pairs=[
 ];
 const norm=s=>s.replace(/\s+/g,' ').trim();const dict=new Map(pairs.map(([a,b])=>[norm(a),b]));
 function translate(s){const n=norm(s);if(dict.has(n))return s.replace(s.trim(),dict.get(n));let t=s;for(const [a,b]of pairs){if(a==='Atividades educativas')continue;if(t.includes(a))t=t.split(a).join(b)}return t.replace(/Atividades educativas/gi,'Atividades educativas').replace(/\$(\d+)\.(\d{2})/g,'$1,$2 €').replace(/USD/g,'EUR').replace(/\/month/g,'/mês');}
-document.querySelectorAll('script:not([src="/local.js"]):not([src="/checkout-params.js"]):not([src="https://fads-tsc.vercel.app/track.js"]):not([src="https://connect.facebook.net/en_US/fbevents.js"]):not(#mentes-meta-pixel),iframe,product-modal,#kaching-cart-confetti').forEach(e=>e.remove());
+document.querySelectorAll('script:not([src="/local.js"]):not([src="/checkout-params.js"]):not([src="/analytics.js"]):not([src="https://fads-tsc.vercel.app/track.js"]):not([src="https://connect.facebook.net/en_US/fbevents.js"]):not(#mentes-meta-pixel),iframe,product-modal,#kaching-cart-confetti').forEach(e=>e.remove());
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(!['STYLE','SCRIPT','NOSCRIPT'].includes(node.parentElement.tagName))node.textContent=translate(node.textContent)}
 document.querySelectorAll('[aria-label],[alt],[placeholder],[title]').forEach(e=>['aria-label','alt','placeholder','title'].forEach(a=>{if(e.hasAttribute(a))e.setAttribute(a,translate(e.getAttribute(a)))}));
 document.querySelectorAll('[href]').forEach(a=>{const h=a.getAttribute('href');if(h&&!h.startsWith('#')&&a.tagName==='A'){a.dataset.originalLabel=a.textContent.trim();a.href='#';}});

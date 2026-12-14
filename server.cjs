@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname);
+const analyticsConfig = import('./server/local-store.mjs').then(module=>module.localConfig(root));
 const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -16,7 +17,18 @@ const contentTypes = {
   '.svg': 'image/svg+xml'
 };
 
-http.createServer((request, response) => {
+http.createServer(async (request, response) => {
+  const apiPath=new URL(request.url,'http://localhost:4173').pathname;
+  if(['/api/metrics','/api/admin'].includes(apiPath)){
+    try{
+      const chunks=[];let size=0;
+      for await(const chunk of request){size+=chunk.length;if(size>12000){response.writeHead(413);response.end();return;}chunks.push(chunk);}
+      const headers=new Headers();for(const [key,value]of Object.entries(request.headers))if(value!==undefined)headers.set(key,Array.isArray(value)?value.join(','):value);
+      const req=new Request('http://localhost:4173'+request.url,{method:request.method,headers,...(!['GET','HEAD'].includes(request.method)?{body:Buffer.concat(chunks)}:{})});
+      const {handle}=await import('./server/analytics.mjs');const result=await handle(req,{c:await analyticsConfig});
+      response.writeHead(result.status,Object.fromEntries(result.headers));response.end(Buffer.from(await result.arrayBuffer()));
+    }catch{response.writeHead(503,{'Content-Type':'application/json'});response.end('{"error":"UNAVAILABLE"}');}return;
+  }
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { 'Allow': 'GET, HEAD' });
     response.end();
@@ -32,7 +44,7 @@ http.createServer((request, response) => {
     return;
   }
 
-  const relativePath = pathname === '/' ? 'index.html' : /^\/2\/?$/.test(pathname) ? 'version-2.html' : pathname.replace(/^\/+/, '');
+  const relativePath = pathname === '/' ? 'index.html' : /^\/admin\/?$/.test(pathname) ? 'admin.html' : /^\/2\/?$/.test(pathname) ? 'version-2.html' : pathname.replace(/^\/+/, '');
   const filePath = path.resolve(root, relativePath);
   if (!filePath.startsWith(root + path.sep) || !contentTypes[path.extname(filePath).toLowerCase()]) {
     response.writeHead(404);

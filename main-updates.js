@@ -19,11 +19,13 @@ if(heroReview){
 }
 const offerFrame=info?.querySelector('.offer-frame');
 if(offerFrame){
+ const planHeading=offerFrame.querySelector('.nk-head');
+ if(planHeading)planHeading.textContent='Escolhe o teu conjunto · Acesso por e-mail';
  offerFrame.querySelectorAll('.offer-button').forEach(button=>button.remove());
  offerFrame.querySelectorAll('.nk-card').forEach((card,i)=>{
   // Buttons remain outside label elements so each plan has a valid interactive control.
   if(card.tagName==='LABEL'){const panel=document.createElement('div');[...card.attributes].forEach(a=>panel.setAttribute(a.name,a.value));while(card.firstChild)panel.append(card.firstChild);card.replaceWith(panel);card=panel;}
-  const checkout=document.createElement('a');checkout.className='main-plan-button';checkout.href=window.offerDestination||'#oferta';checkout.innerHTML='OBTER ACESSO IMEDIATO<span>PLANO '+(i?'COMPLETO':'COMUM')+'</span>';checkout.setAttribute('aria-label','Obter acesso imediato — Plano '+(i?'completo':'comum'));
+  const checkout=document.createElement('a');checkout.className='main-plan-button';checkout.href=window.offerDestination||'#oferta';checkout.innerHTML='Obter acesso imediato<span>Plano '+(i?'completo':'base')+'</span>';checkout.setAttribute('aria-label','Obter acesso imediato — Plano '+(i?'completo':'base'));
   const choose=()=>{const radio=card.querySelector('.nk-choice');if(radio&&!radio.checked){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));}offerFrame.querySelectorAll('.nk-card').forEach(other=>{const selected=other===card;other.classList.toggle('on',selected);other.setAttribute('aria-checked',String(selected));});};
   checkout.addEventListener('click',choose);card.addEventListener('click',choose);card.addEventListener('keydown',event=>{if(event.target===card&&(event.key===' '||event.key==='Enter')){event.preventDefault();choose();}});card.append(checkout);
  });
@@ -43,7 +45,7 @@ if(heroPoints?.[3])heroPoints[3].innerHTML='<strong>Aprender a brincar,</strong>
 const bonus=section('v2-bonus','<h2>+14 ofertas incluídas</h2><img src="/assets/ofertas-v2.png" alt="As 14 ofertas de atividades incluídas no conjunto" loading="lazy">');
 const productSection=product.closest('.content-section');productSection.after(bonus);
 const reviews=document.querySelector('.reviews-section-auto');
-const stories=section('v2-stories','<h2>Histórias reais de pais</h2><p class="v2-lead">Deslize para ver como é em casa.</p><div class="v2-stories-track"></div>');
+const stories=section('v2-stories','<h2>Histórias reais de pais</h2><p class="v2-lead">Desliza para ver como é em casa.</p><div class="v2-stories-track"></div>');
 const storyExamples=[
  'Separar e combinar as cores',
  'Explorar caminhos e labirintos',
@@ -55,7 +57,7 @@ const storyExamples=[
  'Construir com papel e cores',
  'Continuar sequências de cores'
 ];
-stories.querySelector('.v2-lead').textContent='Deslize para ver as atividades em casa.';
+stories.querySelector('.v2-lead').textContent='Desliza para ver as atividades em casa.';
 stories.querySelector('h2').textContent='Aprender a brincar, em casa';
 storyExamples.forEach((caption,i)=>{
  const item=document.createElement('article');item.className='v2-story';
@@ -68,11 +70,12 @@ storyExamples.forEach((caption,i)=>{
 });
 bonus.before(stories);
 const why=document.querySelector('.learning-panel--why');
-if(why){why.replaceChildren(section('v2-why','<h2>O que torna estas atividades diferentes?</h2><p class="v2-lead">As nossas atividades são baseadas nos princípios Montessori.</p>'+feature('◷','Desenvolva a concentração em 10 minutos por dia.','Atividades curtas e passo a passo que o seu filho consegue concluir.')+feature('◎','Desenvolva a concentração passo a passo.','Atividades curtas e objetivas ajudam o seu filho a aprender a concentrar-se numa tarefa.')+feature('♧','Sem ecrãs e fácil de começar.','Escolha uma atividade, imprima e comecem juntos em minutos.')+'<img src="/assets/familias-v2.png" alt="Famílias a fazer atividades em conjunto" loading="lazy">'));stories.after(why);}
+if(why){why.replaceChildren(section('v2-why','<h2>O que torna estas atividades diferentes?</h2><p class="v2-lead">As nossas atividades são baseadas nos princípios Montessori.</p>'+feature('◷','Dez minutos para aprender a brincar','Escolhe uma ficha curta e acompanha o teu filho, ao ritmo dele.')+feature('◎','Um desafio de cada vez','Cada proposta ajuda o teu filho a praticar a atenção, passo a passo.')+feature('♧','Sem ecrãs e fácil de começar.','Escolhe uma atividade, imprime-a e comecem a brincar.')+'<img src="/assets/familias-v2.png" alt="Famílias a fazer atividades em conjunto" loading="lazy">'));stories.after(why);}
 document.querySelector(".local-reviews-title")?.remove(); reviews?.remove();
 const included=document.querySelector(".learning-panel--included");
 const activityBonus=included?.querySelector('.learning-bonus');
 const activityList=included?.querySelector('.learning-feature-list');
+if(activityBonus)activityBonus.textContent='✨ 14 recursos adicionais incluídos';
 const originalActivities=[['📘','Atividades de concentração e atenção'],['📗','Atividades para desenvolver a memória'],['📙','Formas e padrões'],['📕','Sequências lógicas'],['📒','Grafismos e motricidade fina'],['📓','Cores e correspondências'],['⬛','Coordenação entre as mãos e os olhos'],['🌀','Atividades 100% sem ecrãs']];
 if(activityList)activityList.innerHTML=originalActivities.map(([icon,text])=>'<li><span class="learning-feature-icon" aria-hidden="true">'+icon+'</span><span class="learning-feature-copy">'+text+'</span></li>').join('');
 if(activityBonus){
@@ -91,9 +94,9 @@ if(whyImage&&whySubtitle)whySubtitle.after(whyImage);
 if(why)bonus.after(why);
 bonus.remove();
 const timeline=section('v2-timeline','<h2>O que esperar das atividades de concentração</h2><p class="v2-lead">Uma rotina simples, um pequeno passo de cada vez.</p><div class="v2-steps">'+[
-['Primeiro dia','ϟ','Começar é fácil.','Aceda às atividades, escolha a que melhor se adapta ao seu filho e sentem-se juntos. Sem preparação, sem ecrãs.',['Acesso imediato às suas atividades','Sem preparação, sem ecrãs','Atividades para crianças dos 3 aos 14 anos']],
-['Semana 1','⇄','Crie a rotina','Uma breve sessão diária de cerca de 10 minutos torna o momento da atividade familiar e tranquilo.',['Todos os dias, à mesma hora, durante cerca de 10 minutos.','Comece pelas atividades mais fáceis.','Mantenha um tom leve e descontraído.']],
-['4 semanas','☆','Observe a mudança','Vejam juntos o quanto o seu filho progrediu e continuem com novas atividades.',['Poderá notar que se mantém um pouco mais tempo numa tarefa.','Volta a tentar em vez de desistir.','Sente orgulho no que fez.']]
+['Primeiro dia','ϟ','Começar é fácil.','Acede às atividades, escolhe a que melhor se adapta ao teu filho e sentem-se juntos. Sem preparação, sem ecrãs.',['Acesso imediato às tuas atividades','Sem preparação, sem ecrãs','Atividades para crianças dos 4 aos 9 anos']],
+['Semana 1','⇄','Cria uma rotina','Uma breve sessão diária de cerca de 10 minutos torna o momento da atividade familiar e tranquilo.',['Reserva cerca de 10 minutos numa altura tranquila do dia.','Começa pelas atividades mais fáceis.','Mantém um tom leve e descontraído.']],
+['4 semanas','☆','Acompanha os progressos','Revejam o que o teu filho já fez e escolham novos desafios.',['Observa quanto tempo se mantém interessado numa tarefa.','Volta a tentar em vez de desistir.','Sente orgulho no que fez.']]
 ].map(([label,symbol,title,copy,items])=>'<article class="v2-step"><h3>'+label+'</h3><div class="v2-step-card"><h4>'+icon(symbol)+title+'</h4><p>'+copy+'</p><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></article>').join('')+'</div><p class="v2-note">Rotina recomendada. Os resultados variam de criança para criança.</p>');
 const comparisonHeading=document.querySelector('.local-comparison-title');
 if(comparisonHeading)comparisonHeading.before(timeline);
@@ -107,38 +110,43 @@ const guarantee=document.querySelector('.local-guarantee-panel');
 const faq=document.querySelector('.faq-section')?.closest('.content-section');
 const faqList=faq?.querySelector('.faq-list');
 if(faqList){const essentialQuestions=[
- ['O que recebo?', '<p>Recebes <strong>mais de 100 atividades em PDF</strong> de atenção, memória, formas, padrões, sequências, grafismos, cores e coordenação motora, com instruções passo a passo. O conjunto completo acrescenta atividades sobre emoções e autocontrolo.</p><p>Inclui ainda <strong>14 ofertas, acesso vitalício e a possibilidade de voltar a imprimir</strong>. É tudo digital: descarregas, imprimes e começam a brincar. Não recebes nenhum produto pelo correio.</p>'],
- ['Para que idades são as fichas?','Dos 4 aos 9 anos, com níveis por idade e dificuldade — do primeiro traço e dos labirintos simples aos desafios das duas mãos. Cada ficha diz para que nível é, por isso não ficas a adivinhar qual dar. Se o teu filho tem 3 ou 10 anos, também há fichas que servem.'],
- ['É um livro ou um PDF?','É um PDF para descarregares e imprimires. Não recebes nada pelo correio e não esperas por ninguém — o acesso é imediato, na tua conta.'],
- ['O meu filho vai gostar?','Tens mais de 100 estilos diferentes de atividades e brincadeiras à escolha, com desafios visuais para explorar ao ritmo do teu filho. Deixa-o escolher por onde começar e descobrir as suas preferidas. Podem experimentar uma atividade diferente a cada dia!'],
- ['São quantos minutos por dia?','Dez. É de propósito: uma ficha curta que se acaba vale mais do que uma folha gigante que fica a meio.'],
- ['E se não gostar?','Tens 14 dias para pedir a devolução. Dizes por e-mail e devolvemos.']
+ ['O que recebo?', '<p>Recebes <strong>mais de 100 atividades em PDF</strong> de atenção, memória, formas, padrões, sequências, grafismos, cores e coordenação motora, com instruções passo a passo. O conjunto completo acrescenta atividades sobre emoções e autocontrolo.</p><p>Inclui ainda <strong>14 recursos adicionais, acesso vitalício e a possibilidade de voltar a imprimir</strong>. Descarregas os ficheiros, imprimes as fichas e começas a brincar com o teu filho. Não recebes nenhum produto pelo correio.</p>'],
+ ['Para que idades são as fichas?','As fichas destinam-se sobretudo a crianças dos 4 aos 9 anos, com diferentes níveis de dificuldade: dos primeiros traços e labirintos simples aos desafios com as duas mãos. Escolhe as propostas de acordo com o que o teu filho já consegue fazer e adapta o apoio de que precisa.'],
+ ['É um livro ou um PDF?','É um conjunto de ficheiros PDF para descarregares e imprimires. Recebes o acesso por e-mail após a confirmação do pagamento. Não é enviado nenhum livro ou material físico pelo correio.'],
+ ['O meu filho vai gostar?','Tens mais de 100 atividades e brincadeiras à escolha, com traços, labirintos, cores, padrões e jogos de memória. Deixa o teu filho escolher uma ficha e começa por um desafio simples. Assim, podem descobrir juntos as atividades de que mais gosta.'],
+ ['Quanto tempo devo reservar por dia?','Começa por cerca de 10 minutos por dia. Uma ficha curta, que o teu filho consegue terminar, ajuda a criar uma rotina simples. Adapta o tempo ao interesse dele e faz pausas quando for preciso.'],
+ ['E se não gostar?','Tens 14 dias para experimentar. Se não ficares satisfeito, pede o reembolso por e-mail dentro desse prazo.']
 ];faqList.innerHTML=essentialQuestions.map(([question,answer])=>'<details class="faq-item"><summary><span>'+question+'</span><span class="faq-toggle" aria-hidden="true"></span></summary><div class="faq-answer">'+(answer.startsWith('<p>')?answer:'<p>'+answer+'</p>')+'</div></details>').join('');}
 if(guarantee){const benefits=offerFrame?.querySelector('.benefits-row');if(benefits){benefits.before(guarantee);guarantee.classList.add('plan-guarantee');}else productSection.after(guarantee);if(faq)productSection.after(faq);}
 
 timeline.querySelector('h2').textContent='Uma rotina simples para começar';
-timeline.querySelector('.v2-lead').textContent='10 minutos por dia, ao ritmo do seu filho.';
+timeline.querySelector('.v2-lead').textContent='10 minutos por dia, ao ritmo do teu filho.';
 const routine=[
- ['Primeiro dia','Escolha uma atividade','Descarregue os materiais, imprima uma atividade simples e façam-na juntos. Só precisa de papel e lápis.'],
- ['Durante a primeira semana','Reserve 10 minutos por dia','Escolha uma hora tranquila. Comece pelas atividades mais fáceis e faça pausas quando necessário.'],
- ['Ao fim de 4 semanas','Veja o que mudou','Revejam as atividades em conjunto. Valorize o esforço, observe os progressos e escolha novos desafios.']
+ ['Primeiro dia','Escolhe uma atividade','Descarrega os materiais, imprime uma ficha simples e façam-na juntos. Só precisas de papel e lápis.'],
+ ['Durante a primeira semana','Reserva 10 minutos por dia','Escolhe uma hora tranquila. Começa pelas atividades mais fáceis e faz pausas quando for preciso.'],
+ ['Ao fim de 4 semanas','Vê os progressos','Revejam as atividades em conjunto. Valoriza o esforço, acompanha os progressos e escolhe novos desafios.']
 ];
 timeline.querySelectorAll('.v2-step').forEach((step,i)=>{const [label,title,copy]=routine[i];step.querySelector('h3').textContent=label;step.querySelector('.v2-step-card').innerHTML='<h4>'+icon(String(i+1))+title+'</h4><p>'+copy+'</p>';});
 
 const offer=document.querySelector('.local-offer-panel');
 if(offer){
+ const offerHeading=offer.querySelector('.image-with-text__heading');
+ if(offerHeading)offerHeading.textContent='Um conjunto para aprender a brincar';
+ const offerCopy=offer.querySelectorAll('.image-with-text__text h4');
+ if(offerCopy[0])offerCopy[0].textContent='Recebe o conjunto de atividades e 14 recursos adicionais, prontos para descarregar e imprimir.';
+ if(offerCopy.length)offerCopy[offerCopy.length-1].textContent='Cria um pequeno momento de aprendizagem com o teu filho, todos os dias.';
  offer.querySelector('.image-with-text__media-item')?.remove();
  bonus.classList.add('main-offer-bonus');
  offer.prepend(bonus);
 }
 const benefitLists=[...document.querySelectorAll('main ul.icon-bar-slider')];
-const compact=section('main-compact-benefits','<h2>Porquê escolher estas atividades?</h2><p class="v2-lead">Tudo o que precisa para criar um momento de aprendizagem em família.</p><div class="main-compact-grid">'+[
+const compact=section('main-compact-benefits','<h2>Porquê escolher estas atividades?</h2><p class="v2-lead">Tudo o que precisas para criar um momento de aprendizagem em família.</p><div class="main-compact-grid">'+[
  ['◎','Atenção e memória','Jogos curtos para explorar a concentração e a aprendizagem.'],
  ['◷','Fácil de integrar no dia','Cerca de 10 minutos por dia, sem preparar uma aula.'],
- ['♧','Sem ecrãs','Imprima os materiais e aprendam a brincar em papel.'],
- ['↓','Acesso imediato e vitalício','Guarde os ficheiros e volte a imprimir quando quiser.'],
- ['♡','Para toda a família','Atividades dos 3 aos 14 anos, adaptadas ao ritmo de cada criança.'],
- ['✓','14 dias de garantia','Experimente o conjunto com tranquilidade.']
+ ['♧','Sem ecrãs','Imprime as fichas e descubram juntos novas brincadeiras.'],
+ ['↓','Acesso imediato e vitalício','Guarda os ficheiros e volta a imprimir sempre que quiseres.'],
+ ['♡','Para toda a família','Atividades dos 4 aos 9 anos, ao ritmo de cada criança.'],
+ ['✓','14 dias de garantia','Experimenta o conjunto com tranquilidade.']
 ].map(([symbol,title,copy])=>feature(symbol,title,copy)).join('')+'</div>');
 const benefitTitle=document.querySelector('.local-benefit-title');
 if(benefitTitle){benefitTitle.before(compact);benefitTitle.remove();}else main.append(compact);
@@ -149,15 +157,15 @@ const accessBenefits=offerFrame?.querySelector('.benefits-row');
 if(accessBenefits&&faqList){faqList.after(accessBenefits);accessBenefits.classList.add('faq-access-benefits');}
 guarantee?.querySelectorAll('h2,p').forEach(element=>{element.textContent=element.textContent.replaceAll('15 dias','14 dias');});
 const montessoriCopy=document.querySelector('.main-why-heading .v2-lead');
-if(montessoriCopy)montessoriCopy.innerHTML='As atividades são baseadas nos princípios Montessori: ele melhora a atenção, a concentração e a coordenação motora enquanto brinca.<span class="main-why-extra">Tudo isto é ainda melhor porque é longe dos ecrãs.</span>';
+if(montessoriCopy)montessoriCopy.innerHTML='Com base nos princípios Montessori, as atividades ajudam o teu filho a treinar a atenção, a concentração e a coordenação motora enquanto brinca.<span class="main-why-extra">Mais brincadeira em papel. Menos tempo em frente aos ecrãs.</span>';
 const imagineTitle=document.querySelector('.imagine-heading h2');
-if(imagineTitle)imagineTitle.innerHTML='🧠 Imagine se o seu filho conseguisse tudo isto em <span>apenas 10 minutos por dia…</span>';
+if(imagineTitle)imagineTitle.innerHTML='🧠 Imagina o teu filho a explorar tudo isto em <span>apenas 10 minutos por dia…</span>';
 const imaginePoints=[
- 'Atividades curtas, com princípio, meio e fim — que ele consegue concluir sozinho.',
+ 'Atividades curtas, com princípio, meio e fim, para praticar a autonomia ao ritmo dele.',
  'Treina a concentração, passo a passo, de forma lúdica e enquanto brinca.',
  'Desenvolve a coordenação motora fina.',
- 'Aprende a gerir as emoções e a desenvolver a paciência, sem crises.',
- 'Brinca enquanto estimula o cérebro (100% sem ecrãs).'
+ 'Explora as emoções e pratica a paciência, uma atividade de cada vez.',
+ 'Brinca e descobre, com atividades 100% sem ecrãs.'
 ];
 document.querySelectorAll('.imagine-grid .imagine-card').forEach((card,i)=>{const text=card.querySelector('h4');if(imaginePoints[i]&&text)text.textContent=imaginePoints[i];else if(!imaginePoints[i])card.remove();});
 const imagineClosing=document.querySelector('.imagine-closing h4');

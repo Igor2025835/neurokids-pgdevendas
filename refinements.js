@@ -21,7 +21,7 @@ document.querySelector('#cart-icon-bubble')?.remove();
 document.querySelectorAll('a,button').forEach(button=>{if(!/adicionar ao carrinho/i.test(button.textContent))return;button.classList.add('offer-button');button.textContent='OBTER ACESSO IMEDIATO';button.dataset.plan='completo';if(button.tagName==='A')button.href=window.offerDestination||'#oferta';if(!window.offerDestination)button.setAttribute('aria-disabled','true');});
 document.querySelector('.nk')?.setAttribute('id','oferta');
 document.querySelector('.nk')?.setAttribute('role','radiogroup');
-document.querySelector('.nk')?.setAttribute('aria-label','Escolha o seu conjunto de atividades');
+document.querySelector('.nk')?.setAttribute('aria-label','Escolhe o teu conjunto de atividades');
 document.querySelectorAll('.nk-card').forEach((card,i)=>{const input=document.createElement('input');input.type='radio';input.name='activity-package';input.value=String(i);input.className='nk-choice';input.checked=card.classList.contains('on');input.setAttribute('aria-label',i?'Concentração + Inteligência emocional — 11,90 €':'Concentração — 7,90 €');card.querySelector('.nk-dot')?.replaceWith(input);const label=document.createElement('label');label.className=card.className;while(card.firstChild)label.append(card.firstChild);card.replaceWith(label);});
 document.querySelector('#nkSubBox')?.remove();
 const review=hero?.querySelector('.nk-rev');
@@ -42,7 +42,7 @@ const replacements=[
 ['Porque é que o Atividades educativas funciona tão depressa?','Porque é que estas atividades funcionam tão bem?'],
 ['Antes e depois do Atividades educativas','Antes e depois de criar uma rotina de atividades'],
 ['Com Atividades educativas™','Com uma rotina de atividades'],['Sem Atividades educativas™','Sem uma rotina de atividades'],
-['Tudo o que o seu filho recebe com o Atividades educativas','Tudo o que o seu filho vai receber'],
+['Tudo o que o seu filho recebe com o Atividades educativas','Tudo o que o teu filho vai receber'],
 ['Receba o Atividades educativas + 14 ofertas GRATUITAS antes de o preço voltar a subir.','Receba o conjunto de atividades + 14 ofertas GRATUITAS antes de o preço voltar a subir.'],
 ['PORQUÊ ESCOLHER ESTAS ATIVIDADES™','PORQUÊ ESCOLHER ESTAS ATIVIDADES'],
 ['Experimente o Atividades educativas™ durante 15 dias.','Experimente o conjunto de atividades durante 15 dias.'],
@@ -90,12 +90,12 @@ if(faqRoot){
  ['Como funciona a garantia de 15 dias?','Pode experimentar o conjunto durante 15 dias. Se não ficar satisfeito neste período, pode solicitar o reembolso.']
  ];
   faqRoot.className='faq-section';faqRoot.id='perguntas-frequentes';faqRoot.setAttribute('aria-labelledby','faq-title');
-  faqRoot.innerHTML='<div class="faq-inner"><header class="faq-heading"><h2 id="faq-title">Respondemos às suas perguntas</h2></header><div class="faq-list">'+questions.map(([q,a])=>'<details class="faq-item"><summary><span>'+q+'</span><span class="faq-toggle" aria-hidden="true"></span></summary><div class="faq-answer"><p>'+a+'</p></div></details>').join('')+'</div></div>';
+  faqRoot.innerHTML='<div class="faq-inner"><header class="faq-heading"><h2 id="faq-title">Respondemos às tuas perguntas</h2></header><div class="faq-list">'+questions.map(([q,a])=>'<details class="faq-item"><summary><span>'+q+'</span><span class="faq-toggle" aria-hidden="true"></span></summary><div class="faq-answer"><p>'+a+'</p></div></details>').join('')+'</div></div>';
 }
 if(guaranteeSection&&productSection){
  guaranteeSection.classList.add('local-guarantee-panel');
  const blocks=guaranteeSection.querySelector('.rich-text__blocks');
- if(blocks)blocks.innerHTML='<div class="guarantee-card"><span class="guarantee-card__icon" aria-hidden="true"><svg viewBox="0 0 32 36" fill="none"><path d="M16 2 29 7v10c0 8-5.5 13.5-13 17C8.5 30.5 3 25 3 17V7l13-5Z" fill="#fff" stroke="currentColor" stroke-width="1.8"/><path d="M16 10 23 13v4.5c0 4.1-2.8 7-7 9-4.2-2-7-4.9-7-9V13l7-3Z" fill="#d9ebfb"/><path d="m13.3 17.5 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="guarantee-card__copy"><h2>Garantia de satisfação de 15 dias</h2><p>Experimente o conjunto de atividades durante 15 dias, sem risco. Se não ficar satisfeito neste período, pode solicitar o reembolso.</p></div></div>';
+ if(blocks)blocks.innerHTML='<div class="guarantee-card"><span class="guarantee-card__icon" aria-hidden="true"><svg viewBox="0 0 32 36" fill="none"><path d="M16 2 29 7v10c0 8-5.5 13.5-13 17C8.5 30.5 3 25 3 17V7l13-5Z" fill="#fff" stroke="currentColor" stroke-width="1.8"/><path d="M16 10 23 13v4.5c0 4.1-2.8 7-7 9-4.2-2-7-4.9-7-9V13l7-3Z" fill="#d9ebfb"/><path d="m13.3 17.5 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="guarantee-card__copy"><h2>Garantia de satisfação de 14 dias</h2><p>Experimenta o conjunto de atividades durante 14 dias. Se não ficares satisfeito, podes pedir o reembolso dentro desse prazo.</p></div></div>';
  (offersImageSection||productSection).before(guaranteeSection);
  if(faqSection&&faqSection!==guaranteeSection)guaranteeSection.after(faqSection);
 }

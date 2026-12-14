@@ -1,7 +1,7 @@
 (()=>{
 const pairs=[
 ['Trusted by 27,114+ Families | BLACK FRIDAY SALE LIVE NOW','Mais de 27 114 famílias confiam em nós | PROMOÇÃO BLACK FRIDAY JÁ DISPONÍVEL'],
-['Skip to content','Saltar para o conteúdo'],['Skip to product information','Saltar para as informações do produto'],
+['Home','Início'],['Best Seller','Mais vendido'],['Catalog','Catálogo'],['Contact','Contacto'],['Gallery Viewer','Galeria de imagens'],['Skip to content','Saltar para o conteúdo'],['Skip to product information','Saltar para as informações do produto'],
 ['Loved by','Recomendado por'],['parents and teachers','pais e professores'],['10,000+','10 000+'],
 ['Atividades educativas +100 Activities to Boost Attention, Focus, and Learning','Atividades educativas +100 atividades para desenvolver a atenção, a concentração e a aprendizagem'],
 ['+100 activities','+100 atividades'],['that train focus, attention, memory, confidence and problem solving.','que desenvolvem a concentração, a atenção, a memória, a confiança e a resolução de problemas.'],

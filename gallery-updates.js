@@ -71,7 +71,7 @@
   const photos=[...track.children];
   const comments=[
    'Agora é ela que pede para fazer as fichas todos os dias.',
-   'Deixei de ser a mãe do “desliga isso”. Dizia-o dez vezes por dia, sem nada para dar em troca. Agora é ele que vai buscar a ficha e as 19h são calmas.',
+   'Deixei de ser a mãe do “desliga isso”. Dizia-o dez vezes por dia, sem nada para dar em troca. Agora é ele que vai buscar a ficha e às 19h estamos mais tranquilos.',
    'Agora ela está mais calma, mais confiante e orgulhosa de si.',
    'Ficou vinte minutos sentado. Antes não aguentava dois.'
   ];

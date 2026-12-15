@@ -21,3 +21,9 @@ A versão alternativa passou a ser também a página principal (`/`). Ambas usam
 ### Carrossel e prévia da biblioteca
 
 Na secção de conteúdo, o carrossel duplica apenas os sete exemplos visuais para criar um loop contínuo, sem barra de deslize. Abaixo, uma moldura de iPhone carrega `app-preview.html` apenas quando entra no ecrã. A demonstração usa o HTML e o estilo da biblioteca existente, com miniaturas de 220 px, sem PDFs nem dados de acesso. Alterna automaticamente entre início, concentração, emoções, ofertas e cadernos; o botão de pausa controla a prévia e o carrossel. `tools/create-app-preview.py` recria os recursos públicos a partir da biblioteca local. Só esta página de demonstração pode ser incorporada no mesmo domínio; os restantes cabeçalhos de proteção mantêm-se.
+
+### Revisão linguística e comparação dos planos
+
+Copy revista segundo `traduzir certo (1).txt`: português de Portugal, tratamento por tu, «Descarrega em PDF ou acede pelo telemóvel» e referência horária «às 19 h». As atividades são apresentadas como apoio à prática, sem prometer resultados garantidos. `tools/audit-portuguese.py` verifica os brasileirismos mais comuns nos textos HTML, complementando a revisão editorial.
+
+Os planos apresentam os mesmos recursos. Os extras de emoções e autocontrolo, exclusivos do Completo, surgem com X e texto atenuado no Comum; os recursos realmente partilhados conservam o check nos dois. Apenas o Completo apresenta imagens dos materiais.

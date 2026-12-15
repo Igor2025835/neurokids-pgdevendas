@@ -66,7 +66,7 @@ const art=[
 ['Comments_24','emocional-v2.png','Concentração e inteligência emocional']
 ];
 document.querySelectorAll('img').forEach(img=>{const match=art.find(([key])=>(img.getAttribute('src')||'').includes(key));if(!match)return;img.removeAttribute('srcset');img.removeAttribute('sizes');img.src='/assets/'+match[1];img.alt=match[2];});
-const updateAccessButtons=()=>{const full=document.querySelector('.nk-choice:checked')?.value==='1';document.querySelectorAll('.offer-button').forEach(button=>{button.innerHTML='OBTER ACESSO IMEDIATO<span class="offer-button__plan">PLANO '+(full?'COMPLETO':'COMUM')+'</span>';button.dataset.plan=full?'completo':'concentracao';button.setAttribute('aria-label','Obter acesso imediato — Plano '+(full?'completo':'comum'));});};
+const updateAccessButtons=()=>{const full=document.querySelector('.nk-choice:checked')?.value==='1';document.querySelectorAll('.offer-button').forEach(button=>{button.innerHTML='OBTER ACESSO IMEDIATO<span class="offer-button__plan">PLANO '+(full?'COMPLETO':'BASE')+'</span>';button.dataset.plan=full?'completo':'base';button.setAttribute('aria-label','Obter acesso imediato — Plano '+(full?'completo':'base'));if(button.tagName==='A'){button.setAttribute('data-checkout','');window.setOfferPlan?.(button,button.dataset.plan);}});};
 document.addEventListener('change',event=>{if(event.target.matches?.('.nk-choice'))updateAccessButtons();});
 updateAccessButtons();
 const offers=hero?.querySelector('.nk');

@@ -33,7 +33,7 @@ O domínio e o armazenamento de produção ainda não foram ligados. O endereço
 
 ## Pixel e atribuição
 
-Pixel Meta `1018616140647915`: PageView e InitiateCheckout apenas em cliques para checkouts reconhecidos. O script da área `a63eb5eec20af6b47e1c777f` continua instalado tal como foi enviado. É necessário autorizar o domínio nas origens permitidas do painel de rastreamento. O endereço real do checkout deve ser preenchido em `config.js`.
+Pixel Meta `1018616140647915`: PageView e InitiateCheckout apenas em cliques para checkouts reconhecidos. O script da área `a63eb5eec20af6b47e1c777f` continua instalado tal como foi enviado. É necessário autorizar o domínio nas origens permitidas do painel de rastreamento. Os checkouts oficiais dos planos de 7,90 € e 11,90 € já estão configurados separadamente em `config.js`, com preservação dos parâmetros de atribuição.
 
 ## Verificação
 

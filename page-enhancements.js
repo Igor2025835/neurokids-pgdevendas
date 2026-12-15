@@ -8,6 +8,7 @@
  const benefits=document.querySelector('.benefits-row');
  if(!benefits)return;
  const sticky=document.createElement('aside');sticky.className='sticky-access';sticky.setAttribute('aria-label','Acesso aos conjuntos de atividades');sticky.innerHTML='<div class="sticky-access__ribbon">Pagamento único · Acesso vitalício</div><div class="sticky-access__inner"><div class="sticky-access__price"><span>A partir de</span><strong>7,90 €</strong></div><img class="sticky-access__thumb" src="/assets/emocional-v2.png" alt="Conjunto de concentração e inteligência emocional" width="74" height="68"><a class="sticky-access__button" href="#oferta">VER CONJUNTOS</a></div>';sticky.querySelector('a').href=window.offerDestination||'#oferta';sticky.hidden=true;document.body.append(sticky);
+ sticky.querySelector('a').href='#oferta';
  const update=()=>{const visible=benefits.getBoundingClientRect().bottom<=0;sticky.hidden=!visible;document.body.classList.toggle('has-sticky-access',visible);if(visible)document.documentElement.style.setProperty('--sticky-access-height',sticky.offsetHeight+'px');};
  const observer=new IntersectionObserver(update,{threshold:0});observer.observe(benefits);
  let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;update();});};

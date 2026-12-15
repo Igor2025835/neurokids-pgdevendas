@@ -25,7 +25,7 @@ if(offerFrame){
  offerFrame.querySelectorAll('.nk-card').forEach((card,i)=>{
   // Buttons remain outside label elements so each plan has a valid interactive control.
   if(card.tagName==='LABEL'){const panel=document.createElement('div');[...card.attributes].forEach(a=>panel.setAttribute(a.name,a.value));while(card.firstChild)panel.append(card.firstChild);card.replaceWith(panel);card=panel;}
-  const checkout=document.createElement('a');checkout.className='main-plan-button';checkout.href=window.offerDestination||'#oferta';checkout.innerHTML='Obter acesso imediato<span>Plano '+(i?'completo':'base')+'</span>';checkout.setAttribute('aria-label','Obter acesso imediato — Plano '+(i?'completo':'base'));
+  const checkout=document.createElement('a');checkout.className='main-plan-button';checkout.dataset.plan=i?'completo':'base';checkout.setAttribute('data-checkout','');checkout.href=window.getOfferDestination?.(checkout.dataset.plan)||'#oferta';checkout.innerHTML='Obter acesso imediato<span>Plano '+(i?'completo':'base')+'</span>';checkout.setAttribute('aria-label','Obter acesso imediato — Plano '+(i?'completo':'base'));
   const choose=()=>{const radio=card.querySelector('.nk-choice');if(radio&&!radio.checked){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));}offerFrame.querySelectorAll('.nk-card').forEach(other=>{const selected=other===card;other.classList.toggle('on',selected);other.setAttribute('aria-checked',String(selected));});};
   checkout.addEventListener('click',choose);card.addEventListener('click',choose);card.addEventListener('keydown',event=>{if(event.target===card&&(event.key===' '||event.key==='Enter')){event.preventDefault();choose();}});card.append(checkout);
  });

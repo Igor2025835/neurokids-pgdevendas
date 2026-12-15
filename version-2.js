@@ -7,10 +7,9 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>updateVideo(
 document.addEventListener('visibilitychange',()=>videos.forEach(video=>updateVideo(video,visibility.get(video))));
 const carousel=document.querySelector('.sample-carousel--loop');
 if(carousel){new IntersectionObserver(entries=>carousel.classList.toggle('is-visible',entries[0].isIntersecting),{threshold:0}).observe(carousel);}
-const frame=document.querySelector('[data-preview-src]'),toggle=document.querySelector('.preview-toggle');let previewVisible=false,previewPaused=false;
-function sendPreview(){if(frame?.getAttribute('src'))frame.contentWindow?.postMessage({type:'mentes-preview-state',visible:previewVisible&&!document.hidden,paused:previewPaused},location.origin);}
+const frame=document.querySelector('[data-preview-src]');let previewVisible=false;
+function sendPreview(){if(frame?.getAttribute('src'))frame.contentWindow?.postMessage({type:'mentes-preview-state',visible:previewVisible&&!document.hidden,paused:false},location.origin);}
 if(frame){new IntersectionObserver(entries=>{previewVisible=entries[0].isIntersecting;if(previewVisible&&!frame.getAttribute('src'))frame.src=frame.dataset.previewSrc;sendPreview();},{threshold:.1}).observe(frame);frame.addEventListener('load',sendPreview);window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===frame.contentWindow&&event.data?.type==='mentes-preview-ready')sendPreview();});document.addEventListener('visibilitychange',sendPreview);}
-toggle?.addEventListener('click',()=>{previewPaused=!previewPaused;carousel?.classList.toggle('is-paused',previewPaused);toggle.setAttribute('aria-pressed',String(previewPaused));toggle.textContent=previewPaused?'Retomar prévia':'Pausar prévia';sendPreview();});
 const sticky=document.querySelector('.sticky-access'),hero=document.querySelector('.hero'),offer=document.querySelector('#oferta');let queued=false;
 function updateSticky(){queued=false;const rect=offer.getBoundingClientRect();sticky.hidden=hero.getBoundingClientRect().bottom>0||(rect.top<innerHeight&&rect.bottom>0);}
 window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(updateSticky);}},{passive:true});window.addEventListener('resize',updateSticky);updateSticky();document.querySelector('#year').textContent=new Date().getFullYear();

@@ -17,3 +17,7 @@ A rota `/2` usa `version-2.html`, `version-2.css` e `version-2.js`, independente
 As imagens estáticas desta versão usam derivados `*-leve.webp`. Os vídeos carregam apenas ao entrar no ecrã e param quando saem; a preferência por movimento reduzido mantém os cartazes estáticos. Para voltar a gerar o HTML e as imagens, usa `tools/create-version-two.py` com Pillow.
 
 A versão alternativa passou a ser também a página principal (`/`). Ambas usam a mesma composição e materiais, com uma imagem única de hero antes dos checks no mobile. Os três vídeos dos benefícios estão na segunda secção, em três colunas, sem controlos, mutados e com reprodução apenas quando visíveis. O painel distingue as visitas a `/` e `/2` pela rota.
+
+### Carrossel e prévia da biblioteca
+
+Na secção de conteúdo, o carrossel duplica apenas os sete exemplos visuais para criar um loop contínuo, sem barra de deslize. Abaixo, uma moldura de iPhone carrega `app-preview.html` apenas quando entra no ecrã. A demonstração usa o HTML e o estilo da biblioteca existente, com miniaturas de 220 px, sem PDFs nem dados de acesso. Alterna automaticamente entre início, concentração, emoções, ofertas e cadernos; o botão de pausa controla a prévia e o carrossel. `tools/create-app-preview.py` recria os recursos públicos a partir da biblioteca local. Só esta página de demonstração pode ser incorporada no mesmo domínio; os restantes cabeçalhos de proteção mantêm-se.

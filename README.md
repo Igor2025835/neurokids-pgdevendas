@@ -35,3 +35,7 @@ A apresentação distribui a explicação do material entre a lista, o carrossel
 ### Simplificação editorial
 
 A hero tem quatro checks antes da imagem no mobile. Os três benefícios e a lista de atividades usam frases curtas. Os relatos circulam continuamente com um grupo duplicado oculto das tecnologias de apoio. A prévia da biblioteca foi movida para a secção «Porque é que estas atividades funcionam?», com imagem e fecho unidos no cabeçalho centrado. Os 14 recursos são apresentados com título, uma frase, imagem e botão.
+
+### Imagens sem texto exterior e secção unificada
+
+As imagens principais de conteúdo e rotina usam `incluido-sem-texto-leve.webp` e `rotina-sem-texto-leve.webp`, editadas para remover apenas os títulos e faixas fora dos papéis. A apresentação de atividades está centrada e o destaque verde tem contraste reforçado. A secção escura passa a usar o título e subtítulo Montessori e inclui a imagem das famílias após o quinto motivo. A antiga secção Montessori isolada foi retirada para evitar repetição.

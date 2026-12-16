@@ -27,3 +27,7 @@ Na secção de conteúdo, o carrossel duplica apenas os sete exemplos visuais pa
 Copy revista segundo `traduzir certo (1).txt`: português de Portugal, tratamento por tu, «Descarrega em PDF ou acede pelo telemóvel» e referência horária «às 19 h». As atividades são apresentadas como apoio à prática, sem prometer resultados garantidos. `tools/audit-portuguese.py` verifica os brasileirismos mais comuns nos textos HTML, complementando a revisão editorial.
 
 Os planos apresentam os mesmos recursos. Os extras de emoções e autocontrolo, exclusivos do Completo, surgem com X e texto atenuado no Comum; os recursos realmente partilhados conservam o check nos dois. Apenas o Completo apresenta imagens dos materiais.
+
+### Sequência editorial do conteúdo
+
+A apresentação distribui a explicação do material entre a lista, o carrossel e a prévia do telemóvel. Os relatos vêm imediatamente depois, seguidos da secção escura com cinco motivos numerados. A antiga secção «Imagina o teu filho» foi substituída; a imagem `rotina-v2-leve.webp` e a frase dos dez minutos à mesa passaram para a nova secção. A marca, a faixa etária e a quantidade mantêm os dados do Mentes Despertas.

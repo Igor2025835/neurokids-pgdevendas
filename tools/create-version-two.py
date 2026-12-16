@@ -36,7 +36,7 @@ html = '''<!doctype html>
 <link rel="stylesheet" href="/version-2.css"><script src="/config.js" defer></script><script src="/version-2.js" defer></script><script src="/checkout-params.js" defer></script><script src="/analytics.js" defer></script>
 ''' + tracking + '''</head><body class="version-two">
 <a class="skip" href="#MainContent">Saltar para o conteúdo</a>
-<div class="topbar topbar-clock"><span>Oferta disponível hoje · <time id="offer-local-date"></time></span><span class="day-countdown">Até ao fim do dia <strong id="day-countdown">--:--:--</strong></span></div>
+<div class="topbar topbar-clock"><span>Oferta especial disponível hoje · <time id="offer-local-date"></time></span></div>
 <main id="MainContent">
 <section class="hero"><div class="wrap"><a class="brand" href="/" aria-label="Mentes Despertas — início"><img src="/assets/logo-mentes-despertas.png" width="100" height="70" alt="Mentes Despertas"></a>
 <div class="hero-grid"><div class="hero-copy product__title">

@@ -1,5 +1,9 @@
 (()=>{
 'use strict';
+const localDate=document.querySelector('#offer-local-date'),dayClock=document.querySelector('#day-countdown');
+function updateDayClock(){const now=new Date(),end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);const seconds=Math.max(0,Math.floor((end-now)/1000));if(localDate){localDate.textContent=new Intl.DateTimeFormat('pt-PT',{day:'2-digit',month:'2-digit',year:'numeric'}).format(now);localDate.dateTime=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');}if(dayClock)dayClock.textContent=[Math.floor(seconds/3600),Math.floor(seconds%3600/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');}
+updateDayClock();setInterval(updateDayClock,1000);
+
 document.querySelectorAll('[data-checkout]').forEach(link=>window.setOfferPlan(link,link.dataset.plan));
 const videos=[...document.querySelectorAll('video[data-src]')],visibility=new Map();
 function updateVideo(video,visible){visibility.set(video,visible);video.muted=true;video.controls=false;if(visible&&!video.getAttribute('src'))video.src=video.dataset.src;if(!visible||document.hidden){video.pause();return;}video.play().catch(()=>{});}

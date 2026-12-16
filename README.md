@@ -31,3 +31,7 @@ Os planos apresentam os mesmos recursos. Os extras de emoções e autocontrolo, 
 ### Sequência editorial do conteúdo
 
 A apresentação distribui a explicação do material entre a lista, o carrossel e a prévia do telemóvel. Os relatos vêm imediatamente depois, seguidos da secção escura com cinco motivos numerados. A antiga secção «Imagina o teu filho» foi substituída; a imagem `rotina-v2-leve.webp` e a frase dos dez minutos à mesa passaram para a nova secção. A marca, a faixa etária e a quantidade mantêm os dados do Mentes Despertas.
+
+### Simplificação editorial
+
+A hero tem quatro checks antes da imagem no mobile. Os três benefícios e a lista de atividades usam frases curtas. Os relatos circulam continuamente com um grupo duplicado oculto das tecnologias de apoio. A prévia da biblioteca foi movida para a secção «Porque é que estas atividades funcionam?», com imagem e fecho unidos no cabeçalho centrado. Os 14 recursos são apresentados com título, uma frase, imagem e botão.

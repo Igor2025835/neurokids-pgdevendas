@@ -1,8 +1,8 @@
 // Checkouts oficiais por plano. Os parâmetros de campanha são acrescentados
 // aos links sem substituir off, checkoutMode ou os IDs do rastreamento.
 window.offerDestinations = Object.freeze({
-  base: 'https://pay.hotmart.com/E108965412J?off=4edok8xe&checkoutMode=10',
-  completo: 'https://pay.hotmart.com/E108965412J?off=n0bmaf15&checkoutMode=10'
+  base: 'https://pay.hotmart.com/E108965412J?off=0oxq4lo3&checkoutMode=10',
+  completo: 'https://pay.hotmart.com/E108965412J?off=0iat0ozt&checkoutMode=10'
 });
 window.getOfferDestination = plan => window.offerDestinations[plan === 'completo' ? 'completo' : 'base'];
 window.setOfferPlan = (link, plan) => {

@@ -4,7 +4,7 @@ import re
 
 root = Path(__file__).resolve().parent.parent
 assets = root / 'assets'
-for name in ['hero-v2','incluido-v2','emocional-v2','ofertas-v2','familias-v2','rotina-v2','incluido-sem-texto','rotina-sem-texto'] + [f'atividades-pt-{i}' for i in [1,2,3,4,5,7,8]]:
+for name in ['emocional-v2','ofertas-v2','familias-v2','incluido-sem-texto','rotina-sem-texto'] + [f'atividades-pt-{i}' for i in [1,2,3,4,5,7,8]]:
     image = Image.open(assets / (name + '.png')).convert('RGB')
     image.thumbnail((900,900))
     image.save(assets / (name + '-leve.webp'), 'WEBP', quality=82, method=6)
@@ -62,7 +62,7 @@ for full,price,title,description in [(False,'7,90','Plano Comum','Mais de 100 at
     resource_html = ''.join('<li'+(' class="not-included" aria-label="Não incluído: '+resource+'"' if extra and not full else '')+'><span aria-hidden="true">'+('✕' if extra and not full else '✓')+'</span>'+resource+'</li>' for resource,extra in resources)
     ribbon = '<div class="plan-ribbon">O mais escolhido</div>' if full else ''
     bundle = ('<div class="plan-bundle" aria-label="Atividades de concentração, emoções e 14 recursos adicionais">'+img('ofertas-v2-leve.webp','Os 14 recursos adicionais','bundle-back bundle-back-left')+img('incluido-sem-texto-leve.webp','Variedade de fichas e atividades','bundle-back bundle-back-right')+img('emocional-v2-leve.webp','Conjunto de concentração e inteligência emocional','bundle-front')+'</div>') if full else ''
-    html += f'<article class="plan nk-card {"recommended" if full else ""}">{ribbon}<input class="nk-choice" type="hidden" value="{1 if full else 0}"><h3>{title}</h3><p>{description}</p>'+bundle+f'<p class="price">{price} <span>€</span></p><p class="micro">Pagamento único · Sem mensalidades</p><ul class="plan-list">{resource_html}</ul><a class="cta main-plan-button" data-checkout data-plan="{"completo" if full else "base"}" href="https://pay.hotmart.com/E108965412J?off={"n0bmaf15" if full else "4edok8xe"}&amp;checkoutMode=10">Quero +{200 if full else 100} atividades →</a><p class="micro">Garantia de satisfação de 14 dias</p></article>'
+    html += f'<article class="plan plan-card {"recommended" if full else ""}">{ribbon}<input class="plan-choice" type="hidden" value="{1 if full else 0}"><h3>{title}</h3><p>{description}</p>'+bundle+f'<p class="price">{price} <span>€</span></p><p class="micro">Pagamento único · Sem mensalidades</p><ul class="plan-list">{resource_html}</ul><a class="cta main-plan-button" data-checkout data-plan="{"completo" if full else "base"}" href="https://pay.hotmart.com/E108965412J?off={"n0bmaf15" if full else "4edok8xe"}&amp;checkoutMode=10">Quero +{200 if full else 100} atividades →</a><p class="micro">Garantia de satisfação de 14 dias</p></article>'
 
 html += '''</div></div></section>
 <section class="section mint-band" id="garantia"><div class="wrap guarantee"><div class="guarantee-seal" aria-hidden="true"><strong>14</strong><span>DIAS</span>✓</div><div><p class="eyebrow">Experimenta com tranquilidade</p><h2>Garantia de satisfação de 14 dias</h2><p>Experimenta o conjunto de atividades durante 14 dias. Se não ficares satisfeito neste período, podes solicitar o reembolso por e-mail.</p></div></div></section>

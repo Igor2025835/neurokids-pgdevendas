@@ -2,6 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
+const siteFiles = require('./site-files.cjs');
 const root = path.resolve(__dirname);
 const analyticsConfig = import('./server/local-store.mjs').then(module=>module.localConfig(root));
 const contentTypes = {
@@ -46,7 +47,7 @@ http.createServer(async (request, response) => {
 
   const relativePath = pathname === '/' ? 'index.html' : /^\/admin\/?$/.test(pathname) ? 'admin.html' : /^\/2\/?$/.test(pathname) ? 'version-2.html' : pathname.replace(/^\/+/, '');
   const filePath = path.resolve(root, relativePath);
-  if (!filePath.startsWith(root + path.sep) || !contentTypes[path.extname(filePath).toLowerCase()]) {
+  if (!siteFiles.has(relativePath) || !filePath.startsWith(root + path.sep) || !contentTypes[path.extname(filePath).toLowerCase()]) {
     response.writeHead(404);
     response.end();
     return;

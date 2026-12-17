@@ -26,7 +26,13 @@
  const buttonSelector='.main-plan-button,.offer-button,.sticky-access__button,.main-gallery-arrow,.main-gallery-thumb,.faq-item summary';
  const ctas=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const id=ctaId(entry.target);if(id){add(state.ctaViews,id);schedule();}}},{threshold:.3});document.querySelectorAll(buttonSelector).forEach(el=>ctas.observe(el));
  window.addEventListener('click',event=>{const el=event.target.closest?.(buttonSelector);if(!el)return;const id=ctaId(el);if(!id)return;state.ctas[id]=Math.min(100,(state.ctas[id]||0)+1);add(state.ctaViews,id);
-  const link=el.closest('a');let checkout=false;try{const url=new URL(link?.href||'',location.href);checkout=!link?.getAttribute('href')?.startsWith('#')&&/^https?:$/.test(url.protocol)&&/(^|\.)(hotmart\.com|kiwify\.com(?:\.br)?|kirvano\.com|perfectpay\.com\.br|ticto\.(com\.br|app)|cakto\.com\.br|greenn\.com\.br|eduzz\.com|monetizze\.com\.br|braip\.com|hub\.la|tmb\.com\.br|tmbeducacao\.com\.br)$/.test(url.hostname);}catch{}
+  const link=el.closest('a[data-checkout]');
+  let checkout=false;
+  if(link && Object.hasOwn(window.offerDestinations,link.dataset.plan)){
+    const url=new URL(link.href);
+    const plan=new URL(window.offerDestinations[link.dataset.plan]);
+    checkout=url.origin===plan.origin && url.pathname===plan.pathname && url.searchParams.get('off')===plan.searchParams.get('off');
+  }
   if(checkout){state.ctas.checkout=Math.min(100,(state.ctas.checkout||0)+1);window.fbq?.('track','InitiateCheckout',{content_name:'Mentes Despertas',content_category:id});}dirty=true;flush(true);
  },true);
  document.addEventListener('visibilitychange',()=>{sample();if(document.hidden){dirty=true;flush(true);}else{last=performance.now();schedule();}});

@@ -18,6 +18,14 @@
     {
       "source": "/2/",
       "destination": "/version-2.html"
+    },
+    {
+      "source": "/quiz",
+      "destination": "/quiz.html"
+    },
+    {
+      "source": "/quiz/",
+      "destination": "/quiz.html"
     }
   ],
   "headers": [

@@ -1,0 +1,110 @@
+button,summary{cursor:pointer}
+.quiz{position:relative;max-width:520px;padding:59px 22px 132px;text-align:left;color:#706f84;font:16px/1.55 Arial;overflow-wrap:anywhere}
+.quiz button,input{display:block;background:white;color:#191537;width:100%;font:inherit;padding:14px 18px;box-shadow:none;border:2px solid #e7e6ef;border-radius:14px;margin:12px 0;text-align:left;min-height:56px}
+.quiz button:hover,.quiz button[aria-pressed=true],input:focus{border-color:#4273f0;outline:none}
+.quiz button[aria-pressed=true]{background:#f5f2ff}
+sup{float:right;border:1px solid #ccc;color:transparent;border-radius:6px;width:21px;text-align:center}
+[aria-pressed=true] sup{background:#4623ac;color:white}
+.quiz button.back{position:absolute;top:0;left:10px;width:44px;border:none;font:bold 25px Arial;padding:0;text-align:center;margin:0;min-height:35px;color:#421ea6;background:transparent}
+nav{position:relative;margin:-59px -22px 26px;padding:12px 18px;border-bottom:1px solid #e5e3ef;text-align:center;font:bold 13px/19px Arial;color:#41189e}
+nav button.back{top:10px!important}
+.bars,.row,.compare{display:flex;gap:5px;justify-content:space-between}
+.bars{margin-top:7px}
+em,.track,.scale{height:6px;border-radius:9px;background:#e8e5f3;flex:1;display:block}
+.filled,.quiz .next,.hero,.track em,.phone{background:linear-gradient(135deg,#5224be,#3b19a3 55%,#3268ec);color:white}
+h3,h4{font:bold 24px/1.25 Arial;color:#19153b;letter-spacing:-.65px;margin:0 0 13px;-webkit-text-stroke:.45px}
+nav+h3,.loading h3,aside,dialog{text-align:center}
+h4{font-size:17px;letter-spacing:0;margin:6px 0 16px}
+aside{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:white;box-shadow:0 -4px 24px #20144712;padding:12px 18px max(10px,env(safe-area-inset-bottom));font-size:12px;z-index:3}
+.quiz aside button,.quiz .buy,.quiz .close{text-align:center;font-weight:800;font-size:17px;border:0;margin:0 0 5px;border-radius:30px}
+button:disabled{opacity:.4;cursor:default}
+article,dialog{background:white}
+article,.hero,dialog{padding:20px;border-radius:20px;border:1px solid #e9e8f1;box-shadow:0 8px 28px #2f16851a;margin:20px 0}
+small{font:bold 11px Arial;letter-spacing:.6px}
+.scale{background:linear-gradient(90deg,#dd5454,#f4b94c,#4cb686);margin:8px 0 14px}
+.scale:after{content:'';display:block;width:12px;height:12px;border:4px solid #e9b750;background:white;border-radius:50%;margin:auto;transform:translateY(-7px)}
+.warn,mark{background:#fff1c7;padding:16px;color:#201b36;font-size:15px;border-radius:14px}
+mark{padding:6px 14px;font-size:13px}
+.warn div{margin:7px 0 0 28px}
+.track{margin:8px 0 20px}
+.track em{width:0}
+dialog{margin:auto;width:min(400px,92%);color:#201939}
+dialog::backdrop{background:#19133590;backdrop-filter:blur(3px)}
+#quotes article:not(:first-child){display:none}
+.hero{margin:0;text-align:center;padding:28px 22px}
+.hero h3,.phone h4{color:white;margin:13px 0}
+.hero small,.badge{background:#ffffff29;border-radius:30px;padding:7px 12px}
+.compare{gap:12px}
+.compare article{flex:1;padding:15px;font-size:14px;box-shadow:none;border-radius:14px}
+.compare article:last-child,.premium,.badge,.sample{background:#f7f4ff;border-color:#4925aa;color:#4925aa}
+ul{padding-left:18px}
+li{margin:10px 0;color:#6b697e}
+li::marker{content:"✓  ";color:#2caa80}
+.compare article:first-child li::marker{content:"·  ";color:#cb605b}
+.review{font-size:14px}
+.wall{padding-top:0}
+.clock{position:sticky;top:0;z-index:2;color:white;background:#1c133f;margin:0 -22px 6px;text-align:center;padding:14px 4px;font:bold 14px Arial}
+time{background:#ffffff20;color:#ffcb4f;padding:6px;border-radius:7px}
+.wall h3{margin:20px 0 10px}
+.wall strong{color:#4821ae}
+.orbit{position:relative;margin:64px auto 48px;width:min(100%,340px);background:radial-gradient(#decfff,white 70%)}
+.phone{width:165px;padding:22px 10px;border:7px solid #171424;border-radius:28px;transform:rotate(-13deg);box-shadow:0 12px 23px #25116038;font-weight:bold}
+.phone div,.wall .buy,.wall .jump{background:#ffc44f;color:#251b3b}
+.phone div{border-radius:12px;padding:14px;font-size:14px;margin-bottom:10px}
+.orbit b{position:absolute;top:40%;left:0;background:#5732c2;color:white;border-radius:50%;padding:12px;font-size:13px;box-shadow:0 4px 14px #381e9040}
+.orbit b:last-child{left:auto;right:0;background:white;color:#412197;border-radius:10px}
+.wall .row{margin:4px 0 15px}
+#plans{scroll-margin-top:68px}
+big{font:bold 34px/2 Arial;color:#4622ab;margin:0 10px}
+details{padding:16px 0;border-bottom:1px solid #e8e5f1}
+summary{font-weight:bold;color:#20173d}
+.quiz .reset{text-align:center}
+/* Oferta de jogos em família */
+.quiz.wall{padding:28px 20px 38px;color:#514d69;font:15px/1.5 Arial}
+.wall svg{width:19px;height:19px;flex:none}
+.kitTop,#plans,.kitPrice{text-align:center}
+.kitLabel,.kitMeta,.kitGuarantee{display:flex;align-items:center;justify-content:center;gap:7px;color:#5128ac;font:bold 13px/1.4 Arial}
+.kitTop .kitLabel{background:#f1ecff;padding:7px 15px;border-radius:22px;width:fit-content;margin:auto;max-width:100%}
+.kitTop h1{margin:16px 0 12px;color:#191435;font-size:clamp(28px,7.9vw,38px)}
+.kitLead{max-width:385px;margin:auto;text-wrap:balance;font-size:16px}
+.kitScene{position:relative;isolation:isolate;margin:18px auto 12px;aspect-ratio:1.8;container-type:inline-size;background:radial-gradient(ellipse,#d8ceff,#f6f2ff 61%,white 72%)}
+.kitScene>div{position:absolute;box-shadow:1px 10px 18px #28145b38;border-radius:2cqw;overflow:hidden}
+.kitSheet{top:11%;right:10%;width:42%;height:72%;background:white;transform:rotate(9deg);padding:3cqw;color:#5125ac;font:bold 3cqw Arial}
+.kitSheet>div{display:grid;grid-template-columns:repeat(7,1fr);gap:.6cqw;margin-top:2cqw;font-size:1.6cqw}
+.kitSheet>div>div{background:#f2efff;line-height:5cqw;border-radius:.6cqw}
+.kitSheet>div>div:nth-child(-n+5){background:#baf3de;color:#00644e}
+.kitBook{top:5%;left:15%;width:39%;height:87%;transform:rotate(-7deg);background:linear-gradient(125deg,#361589,#7142df);color:white;font:900 4.1cqw/1 Arial;box-shadow:-4px 3px white,-5px 4px #452995,0 12px 22px #38135a44!important}
+.kitBook:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#180e453b,transparent 4%,#ffffff35 6%,transparent 8%)}
+.kitBook>div:first-child{font:bold 1.9cqw Arial;color:#ffe07b;margin:3cqw 0 1.3cqw}
+.kitPhoto{position:absolute;inset:37% 0 0;background:url(/assets/quiz-familia.png) right 94%/200% auto;border-radius:50% 50% 0 0/21% 21% 0 0}
+.kitCard{bottom:6%;right:17%;width:34%;padding:2.6cqw;background:#ffdb79;color:#301c50;font:bold 3.1cqw/1.1 Arial;transform:rotate(5deg);border:1cqw solid white}
+.kitCard svg{width:6cqw;height:6cqw}.kitCard div{font-size:1.8cqw;letter-spacing:1px;margin:.6cqw 0 1cqw}
+.kitMeta{font-size:clamp(11px,3vw,13px);gap:5px}.kitMeta div{height:13px;width:1px;background:#ccc1ee;margin:0 4px}
+.wall h3{font-size:22px;margin:32px 0 14px}
+.kitItem,.kitPath>div{display:flex;gap:13px;font-size:14px;padding:13px 0}
+.kitItem+.kitItem{border-top:1px solid #eeeaf6}
+.kitItem b,.kitPath b{display:block;font-size:16px;margin-bottom:3px}
+.kitItem svg,.kitPath>div>div:first-child{background:#f0ebff;color:#5124ba;width:42px;height:42px;padding:10px;border-radius:14px;flex:none}
+.kitItem:nth-child(odd) svg{background:#dcf7ee;color:#056559}
+.kitPlay{margin:20px 0 32px;padding:22px;border-radius:20px;background:linear-gradient(125deg,#34197f,#5731c2);color:white}
+.kitPlay .kitLabel,.kitPrice .kitLabel{text-transform:uppercase;font-size:11px;letter-spacing:1px}
+.kitPlay .kitLabel{color:#ffdc76;justify-content:start}
+.kitPlay h3{color:white;margin:9px 0}
+.kitPlay details{margin-top:16px;border-top:1px solid #ffffff42;border-bottom:0;padding:13px 0 0}
+.kitPlay summary{color:white;font-size:14px}
+.wall details[open] summary{margin-bottom:10px}
+.kitPath>div{position:relative;padding:9px 0}
+.kitPath>div>div:first-child{border-radius:50%;text-align:center;font-weight:bold}
+.kitPath>div:not(:last-child):after{content:'';position:absolute;top:51px;bottom:-9px;left:20px;border-left:2px dashed #ded4fb}
+.wall #plans{border-top:1px solid #ebe7f3;margin-top:26px;padding-top:1px}
+.wall #plans h3{margin-bottom:4px}
+.kitPrice{border:1px solid #ded9ef;border-radius:20px;padding:22px;margin-top:18px;text-wrap:balance}
+.kitPrice.full{border:2px solid #5932c4;background:#f6f3ff}
+.kitPrice h3{margin:5px 0 10px}
+.kitAmount{font:bold 32px Arial;color:#1b143c;margin:15px auto}
+.wall .kitPrice .buy{background:white;color:#4824aa;border:1px solid #c6b8ed;font-size:16px;margin:0}
+.wall .full .buy{background:linear-gradient(120deg,#5223be,#315deb);color:white;border:none}
+.wall .buy:hover{filter:brightness(.94)}
+.kitGuarantee{margin:22px 0 12px;color:#086658}
+.wall .reset{border:none;font-size:13px;text-decoration:underline;color:#564b74}
+.kitInvite{background:#ffffff18;padding:12px 14px;font-size:14px;border-radius:12px;margin-top:15px;color:#fff}

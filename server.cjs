@@ -45,7 +45,7 @@ http.createServer(async (request, response) => {
     return;
   }
 
-  const relativePath = pathname === '/' ? 'index.html' : /^\/admin\/?$/.test(pathname) ? 'admin.html' : /^\/2\/?$/.test(pathname) ? 'version-2.html' : pathname.replace(/^\/+/, '');
+  const relativePath = pathname === '/' ? 'index.html' : /^\/admin\/?$/.test(pathname) ? 'admin.html' : /^\/2\/?$/.test(pathname) ? 'version-2.html' : ['/quiz','/quiz/'].includes(pathname) ? 'quiz.html' : pathname.replace(/^\/+/, '');
   const filePath = path.resolve(root, relativePath);
   if (!siteFiles.has(relativePath) || !filePath.startsWith(root + path.sep) || !contentTypes[path.extname(filePath).toLowerCase()]) {
     response.writeHead(404);

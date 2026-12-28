@@ -39,3 +39,8 @@ A hero tem quatro checks antes da imagem no mobile. Os três benefícios e a lis
 ### Imagens sem texto exterior e secção unificada
 
 As imagens principais de conteúdo e rotina usam `incluido-sem-texto-leve.webp` e `rotina-sem-texto-leve.webp`, editadas para remover apenas os títulos e faixas fora dos papéis. A apresentação de atividades está centrada e o destaque verde tem contraste reforçado. A secção escura passa a usar o título e subtítulo Montessori e inclui a imagem das famílias após o quinto motivo. A antiga secção Montessori isolada foi retirada para evitar repetição.
+
+### Entrada do questionário /quiz
+
+A rota /quiz abre na escolha inicial entre menino e menina e segue as 19 perguntas antes de mostrar o plano. A atualização da página recomeça o questionário. A oferta fica apenas no fim; os atalhos de prévia com ?ver= continuam disponíveis. O progresso fica na sessão do navegador e não envia respostas para um endpoint de métricas inexistente.
+
